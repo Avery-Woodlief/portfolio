@@ -3,5 +3,11 @@
     "title" : "car animation",
     "url":"https://codepen.io/Avery-Woodlief/pen/xbRgwPd",
     "descr":"a simple car moving back and forth."
+  },
+
+  {
+    "title": "react colorwheel",
+    "url":"https://codepen.io/editor/Avery-Woodlief/pen/019f04bf-3a0e-791d-a9bc-cb85dd111c52",
+    "descr":"color wheel using javascript and react. Allows add functionality."
   }
 ]
