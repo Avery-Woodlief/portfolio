@@ -264,15 +264,23 @@
        ========================================================= */
 
     #contact_box {
-        display: block;
+        display: block !important;
 
-        margin: 0;
-        padding: 0;
+        width: 100% !important;
+        max-width: none !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        position: static !important;
+        transform: none !important;
 
         border: none !important;
         outline: none !important;
         box-shadow: none !important;
         background: transparent !important;
+
+        text-align: center !important;
     }
 
     #mobile_contact_box {
@@ -282,10 +290,16 @@
     #desktop_contact_box {
         display: block !important;
 
-        margin: 0 0 8px;
-        padding: 0;
+        width: 100% !important;
+        max-width: none !important;
 
-        text-align: center;
+        margin: 0 0 8px 0 !important;
+        padding: 0 !important;
+
+        position: static !important;
+        transform: none !important;
+
+        text-align: center !important;
 
         border: none !important;
         outline: none !important;
