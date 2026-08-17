@@ -177,3 +177,173 @@
     overflow-wrap: break-word;
   }
 }
+
+@media print {
+
+    @page {
+        size: letter;
+        margin: 0.45in;
+    }
+
+    html,
+    body {
+        margin: 0;
+        padding: 0;
+        background: white;
+    }
+
+    body * {
+        visibility: hidden;
+    }
+
+    #resume,
+    #resume * {
+        visibility: visible;
+    }
+
+    #resume {
+        position: absolute;
+        left: 0;
+        top: 0;
+
+        width: 100%;
+        margin: 0;
+        padding: 0;
+
+        background: white;
+        color: black;
+
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 10.5pt;
+        line-height: 1.2;
+    }
+
+    #inner_resume {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    #download_resume {
+        display: none !important;
+    }
+
+    #mobile_contact_box {
+        display: none !important;
+    }
+
+    #desktop_contact_box {
+        display: block !important;
+        text-align: center;
+        margin: 0 0 8px 0;
+    }
+
+    #resume a {
+        color: black;
+        text-decoration: none;
+    }
+
+    #resume h2.section {
+        font-size: 13pt;
+        margin: 6px 0 2px 0;
+        padding: 0;
+        page-break-after: avoid;
+        break-after: avoid;
+    }
+
+    #resume ul {
+        margin-top: 3px;
+        margin-bottom: 5px;
+        padding-left: 20px;
+    }
+
+    #resume li {
+        margin-bottom: 2px;
+    }
+
+    #resume p {
+        margin: 2px 0;
+    }
+
+    #resume hr {
+        margin: 3px 0;
+        padding: 0;
+
+        border: 0;
+        border-top: 1px solid black;
+    }
+
+    #resume li,
+    #resume p,
+    #resume strong {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    #experience li,
+    #education li,
+    #workshops li {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+}
+
+@media print {
+
+    @page {
+        size: letter;
+        margin: 0.4in;
+    }
+
+    #resume {
+        font-size: 11pt;
+        line-height: 1.25;
+    }
+
+    #resume h2.section {
+        font-size: 14pt;
+        margin: 7px 0 3px 0;
+    }
+
+    #resume ul {
+        margin-top: 4px;
+        margin-bottom: 7px;
+    }
+
+    #resume li {
+        margin-bottom: 3px;
+    }
+}
+
+@media print {
+
+    #contact_box,
+    #desktop_contact_box {
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+    }
+
+}
+
+@media print {
+
+    @page {
+        size: letter;
+        margin: 0.35in;
+    }
+
+    #resume {
+        width: 100%;
+        box-sizing: border-box;
+
+        margin: 0;
+        padding: 0.08in;
+
+        border: 1px solid black;
+
+        background: white;
+        color: black;
+    }
+}
