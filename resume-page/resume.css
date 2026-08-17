@@ -180,9 +180,13 @@
 
 @media print {
 
+    /* =========================================================
+       PAGE
+       ========================================================= */
+
     @page {
         size: letter;
-        margin: 0.45in;
+        margin: 0.35in;
     }
 
     html,
@@ -192,40 +196,83 @@
         background: white;
     }
 
-    body * {
-        visibility: hidden;
+
+    /* =========================================================
+       HIDE EVERYTHING EXCEPT THE RESUME
+       ========================================================= */
+
+    body > * {
+        display: none !important;
     }
 
-    #resume,
-    #resume * {
-        visibility: visible;
+    /* #resume is inside #extra1, so its parent must exist */
+    #extra1 {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
     }
+
+    /* Hide button and anything else inside #extra1 */
+    #extra1 > * {
+        display: none !important;
+    }
+
+    /* Bring the resume back */
+    #extra1 > #resume {
+        display: block !important;
+    }
+
+    #download_resume {
+        display: none !important;
+    }
+
+
+    /* =========================================================
+       RESUME
+       ========================================================= */
 
     #resume {
-        position: absolute;
-        left: 0;
-        top: 0;
-
         width: 100%;
         margin: 0;
-        padding: 0;
+        padding: 0.08in;
+
+        box-sizing: border-box;
+
+        border: 1px solid black;
 
         background: white;
         color: black;
 
         font-family: Arial, Helvetica, sans-serif;
-        font-size: 10.5pt;
-        line-height: 1.2;
+        font-size: 11pt;
+        line-height: 1.25;
     }
 
     #inner_resume {
+        display: block;
+
         width: 100%;
         margin: 0;
         padding: 0;
+
+        box-sizing: border-box;
     }
 
-    #download_resume {
-        display: none !important;
+
+    /* =========================================================
+       CONTACT INFORMATION
+       ========================================================= */
+
+    #contact_box {
+        display: block;
+
+        margin: 0;
+        padding: 0;
+
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
     }
 
     #mobile_contact_box {
@@ -234,36 +281,82 @@
 
     #desktop_contact_box {
         display: block !important;
+
+        margin: 0 0 8px;
+        padding: 0;
+
         text-align: center;
-        margin: 0 0 8px 0;
+
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
     }
+
+
+    /* =========================================================
+       LINKS
+       ========================================================= */
 
     #resume a {
         color: black;
         text-decoration: none;
     }
 
+
+    /* =========================================================
+       SECTION HEADINGS
+       ========================================================= */
+
     #resume h2.section {
-        font-size: 13pt;
-        margin: 6px 0 2px 0;
+        margin: 7px 0 3px;
         padding: 0;
-        page-break-after: avoid;
+
+        font-size: 14pt;
+
         break-after: avoid;
+        page-break-after: avoid;
     }
 
+
+    /* =========================================================
+       LISTS
+       ========================================================= */
+
     #resume ul {
-        margin-top: 3px;
-        margin-bottom: 5px;
+        margin-top: 4px;
+        margin-bottom: 7px;
         padding-left: 20px;
     }
 
     #resume li {
-        margin-bottom: 2px;
+        margin-bottom: 3px;
+
+        break-inside: avoid;
+        page-break-inside: avoid;
     }
+
+
+    /* =========================================================
+       PARAGRAPHS
+       ========================================================= */
 
     #resume p {
         margin: 2px 0;
+
+        break-inside: avoid;
+        page-break-inside: avoid;
     }
+
+    #resume strong {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+
+    /* =========================================================
+       DIVIDERS
+       ========================================================= */
 
     #resume hr {
         margin: 3px 0;
@@ -271,79 +364,5 @@
 
         border: 0;
         border-top: 1px solid black;
-    }
-
-    #resume li,
-    #resume p,
-    #resume strong {
-        page-break-inside: avoid;
-        break-inside: avoid;
-    }
-
-    #experience li,
-    #education li,
-    #workshops li {
-        page-break-inside: avoid;
-        break-inside: avoid;
-    }
-}
-
-@media print {
-
-    @page {
-        size: letter;
-        margin: 0.4in;
-    }
-
-    #resume {
-        font-size: 11pt;
-        line-height: 1.25;
-    }
-
-    #resume h2.section {
-        font-size: 14pt;
-        margin: 7px 0 3px 0;
-    }
-
-    #resume ul {
-        margin-top: 4px;
-        margin-bottom: 7px;
-    }
-
-    #resume li {
-        margin-bottom: 3px;
-    }
-}
-
-@media print {
-
-    #contact_box,
-    #desktop_contact_box {
-        border: none !important;
-        outline: none !important;
-        box-shadow: none !important;
-        background: transparent !important;
-    }
-
-}
-
-@media print {
-
-    @page {
-        size: letter;
-        margin: 0.35in;
-    }
-
-    #resume {
-        width: 100%;
-        box-sizing: border-box;
-
-        margin: 0;
-        padding: 0.08in;
-
-        border: 1px solid black;
-
-        background: white;
-        color: black;
     }
 }
