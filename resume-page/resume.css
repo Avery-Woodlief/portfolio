@@ -201,7 +201,7 @@
        HIDE EVERYTHING EXCEPT THE RESUME
        ========================================================= */
 
-    body > * {
+    #navbar > * {
         display: none !important;
     }
 
