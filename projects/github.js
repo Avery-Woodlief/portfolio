@@ -1,10 +1,14 @@
 import { repoConfig } from "../repo_config.js";
-import stdlib from "../stdlib.json";
 
-const standardLibraries = new Set(
-    stdlib.map(name => name.toLowerCase().replace(/[-_.]+/g, "-"))
-);
-const API_URL = "https://portfolio-server-ox5m.onrender.com/repos";
+const BASE_URL = "https://portfolio-server-ox5m.onrender.com";
+
+const API_URL = `${BASE_URL}/repos`;
+const REQUIREMENTS_URL = `${BASE_URL}/requirements`;
+
+const documentationCache = new Map();
+
+
+// Repository retrieval
 
 export async function getGitHubProjects() {
     const response = await fetch(API_URL);
@@ -27,11 +31,13 @@ export async function getGitHubProjects() {
         }));
 }
 
+
 export async function getProjects() {
     const repos = await getGitHubProjects();
 
     return repos.filter(repo => repo.category === "project");
 }
+
 
 export async function getExperiments() {
     const repos = await getGitHubProjects();
@@ -39,100 +45,34 @@ export async function getExperiments() {
     return repos.filter(repo => repo.category === "experiment");
 }
 
-export async function getRequirements(repo) {
-    const owner = repo.owner.login;
-    const name = repo.name;
-    const branch = repo.default_branch;
 
-    const treeUrl = `https://api.github.com/repos/${owner}/${name}/git/trees/${encodeURIComponent(branch)}?recursive=1`;
-
-    const response = await fetch(treeUrl);
-
-    if (response.status === 404) return null;
-
-    if (!response.ok) {
-        throw new Error(`${name}: HTTP ${response.status}`);
-    }
-
-    const data = await response.json();
-
-    if (data.truncated) {
-        console.warn(`${name}: Repository tree is incomplete`);
-    }
-
-    const paths = data.tree
-        .filter(file =>
-            file.type === "blob" &&
-            file.path.split("/").pop() === "requirements.txt"
-        )
-        .map(file => file.path);
-
-    if (paths.length === 0) return null;
-
-    const contents = await Promise.all(
-        paths.map(async path => {
-            const encodedPath = path
-                .split("/")
-                .map(encodeURIComponent)
-                .join("/");
-
-            const url = `https://raw.githubusercontent.com/${owner}/${name}/${branch}/${encodedPath}`;
-
-            const response = await fetch(url);
-
-            if (!response.ok) {
-                console.warn(`${name}/${path}: HTTP ${response.status}`);
-                return "";
-            }
-
-            return await response.text();
-        })
-    );
-
-    return contents.join("\n");
-}
+// Library retrieval
 
 export async function getAllLibraries() {
-    const repos = await getGitHubProjects();
+    const response = await fetch(REQUIREMENTS_URL);
+
+    if (!response.ok) {
+        throw new Error(`Failed to retrieve libraries: ${response.status}`);
+    }
+
+    const requirements = await response.json();
 
     const libraries = {
         project: new Set(),
         experiment: new Set()
     };
 
-    await Promise.all(
-        repos.map(async repo => {
-            const category = repo.category;
+    for (const [repoName, dependencies] of Object.entries(requirements)) {
+        const category = repoConfig[repoName]?.category ?? "project";
 
-            if (!libraries[category]) return;
+        if (!["project", "experiment"].includes(category)) continue;
 
-            const content = await getRequirements(repo).catch(() => null);
+        if (!Array.isArray(dependencies)) continue;
 
-            if (!content) return;
-
-            for (const line of content.split(/\r?\n/)) {
-                const cleaned = line.trim();
-
-                if (
-                    !cleaned ||
-                    cleaned.startsWith("#") ||
-                    cleaned.startsWith("-")
-                ) continue;
-
-                const match = cleaned.match(/^([a-zA-Z0-9][a-zA-Z0-9._-]*)/);
-
-                if (match) {
-                    const library = match[1]
-                        .toLowerCase()
-                        .replace(/[-_.]+/g, "-");
-
-                    if (standardLibraries.has(library)) continue;
-
-                    libraries[category].add(library);
-                }
-            }
-        })
-    );
+        for (const library of dependencies) {
+            libraries[category].add(library);
+        }
+    }
 
     const uniqueLibraries = new Set([
         ...libraries.project,
@@ -155,21 +95,25 @@ export async function getAllLibraries() {
     };
 }
 
-const documentationCache = new Map();
+
+// Documentation retrieval
 
 export async function getLibraryDocs(library) {
     if (documentationCache.has(library)) {
         return documentationCache.get(library);
     }
 
-    const fallback = `https://pypi.org/project/${library}/`;
+    const fallback = `https://pypi.org/project/${encodeURIComponent(library)}/`;
 
     try {
         const response = await fetch(
             `https://pypi.org/pypi/${encodeURIComponent(library)}/json`
         );
 
-        if (!response.ok) return fallback;
+        if (!response.ok) {
+            documentationCache.set(library, fallback);
+            return fallback;
+        }
 
         const data = await response.json();
         const urls = data.info.project_urls ?? {};
@@ -182,7 +126,8 @@ export async function getLibraryDocs(library) {
             /homepage|home page/i.test(key)
         )?.[1];
 
-        const url = docs || homepage || data.info.home_page || fallback;
+        const url = [docs, homepage, data.info.home_page, fallback]
+            .find(value => typeof value === "string" && /^https?:\/\//i.test(value));
 
         documentationCache.set(library, url);
 
