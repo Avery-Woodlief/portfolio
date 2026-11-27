@@ -1,0 +1,115 @@
+.papers-page {
+    max-width: var(--max-page-width);
+    margin: 0 auto;
+    padding: var(--spacing-large);
+    font-family: var(--font-family);
+}
+
+.papers-header {
+    margin-bottom: var(--spacing-large);
+}
+
+.papers-header h1 {
+    color: var(--primary-text);
+    margin: 0 0 var(--spacing-small);
+}
+
+.papers-header p {
+    color: var(--secondary-text);
+    line-height: 1.7;
+}
+
+/* Papers Grid */
+
+.papers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: var(--grid-gap);
+}
+
+/* Individual Paper */
+
+.paper-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-medium);
+
+    padding: var(--spacing-large);
+    background-color: var(--card-color);
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--border-radius);
+
+    transition:
+        background-color var(--transition-normal),
+        border-color var(--transition-normal);
+}
+
+.paper-card:hover {
+    background-color: var(--card-color-hover);
+    border-color: var(--border-color-hover);
+}
+
+.paper-card h2 {
+    color: var(--primary-text);
+    font-size: var(--font-size-large);
+    margin: 0;
+}
+
+.paper-card p {
+    color: var(--secondary-text);
+    line-height: 1.7;
+    margin: 0;
+}
+
+.paper-date {
+    color: var(--secondary-text);
+    font-size: var(--font-size-small);
+}
+
+/* Subject Tags */
+
+.paper-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-small);
+}
+
+.paper-tags span {
+    background-color: var(--background-color);
+    color: var(--secondary-text);
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: var(--spacing-small);
+    font-size: var(--font-size-small);
+}
+
+/* Paper Actions */
+
+.paper-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-small);
+    margin-top: auto;
+}
+
+.paper-actions a {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    color: var(--accent-color);
+
+    padding: var(--spacing-medium);
+    background-color: var(--background-color);
+    border: var(--border-width) solid var(--border-color);
+    border-radius: var(--border-radius);
+
+    transition:
+        background-color var(--transition-normal),
+        border-color var(--transition-normal);
+}
+
+.paper-actions a:hover {
+    background-color: var(--background-color-hover);
+    border-color: var(--border-color-hover);
+    color: var(--accent-color-hover);
+}

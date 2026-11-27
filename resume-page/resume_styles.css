@@ -1,0 +1,24 @@
+.bento-grid > #introduction {
+    grid-column: span 8;
+}
+
+.bento-grid > #photo {
+    grid-column: span 4;
+}
+
+.bento-grid > #education,
+.bento-grid > #skills {
+    grid-column: span 6;
+}
+
+.bento-grid > #papers,
+.bento-grid > #projects,
+.bento-grid > #experiments {
+    grid-column: span 4;
+}
+
+@media (max-width: 768px) {
+    .bento-grid > .card {
+        grid-column: 1 / -1;
+    }
+}
