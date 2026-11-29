@@ -1,5 +1,8 @@
 :root {
-    /* Colors */
+    /* Responsive Scaling */
+    --scale: 1;
+    --scale: clamp(0.9, calc(0.6 + 100vw / 2400px), 1.8);
+
     /* Background */
     --background-color: #121212;
     --background-color-hover: #181818;
@@ -36,23 +39,23 @@
     --transition-slow: 350ms;
 
     /* Spacing */
-    --spacing-small: 8px;
-    --spacing-medium: 16px;
-    --spacing-large: 32px;
+    --spacing-small: calc(8px * var(--scale));
+    --spacing-medium: calc(16px * var(--scale));
+    --spacing-large: calc(32px * var(--scale));
 
     /* Shapes */
-    --border-radius: 8px;
+    --border-radius: calc(8px * var(--scale));
     --border-width: 1px;
 
     /* Typography */
     --font-family: Arial, sans-serif;
-    --font-size-small: 14px;
-    --font-size-medium: 16px;
-    --font-size-large: 24px;
+    --font-size-small: calc(14px * var(--scale));
+    --font-size-medium: calc(16px * var(--scale));
+    --font-size-large: calc(24px * var(--scale));
 
     /* Layout */
-    --grid-gap: 16px;
-    --max-page-width: 1200px;
+    --grid-gap: calc(16px * var(--scale));
+    --max-page-width: calc(1200px * var(--scale));
 
     /* Line Heights */
     --line-height-compact: 1.2;
