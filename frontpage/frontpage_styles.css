@@ -492,3 +492,59 @@
         grid-column: 1 / -1;
     }
 }
+
+
+/* Tablet */
+@media screen and (max-width: 1024px) {
+    .bento-grid > #introduction {
+        grid-column: span 8;
+    }
+
+    .bento-grid > #photo {
+        grid-column: span 4;
+    }
+
+    .bento-grid > #education,
+    .bento-grid > #skills {
+        grid-column: span 6;
+    }
+
+    .bento-grid > #papers,
+    .bento-grid > #projects,
+    .bento-grid > #experiments {
+        grid-column: span 12;
+    }
+}
+
+/* Mobile */
+@media screen and (max-width: 600px) {
+    .bento-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--spacing-medium);
+        gap: var(--spacing-medium);
+    }
+
+    .bento-grid > #introduction,
+    .bento-grid > #photo,
+    .bento-grid > #education,
+    .bento-grid > #skills,
+    .bento-grid > #papers,
+    .bento-grid > #projects,
+    .bento-grid > #experiments {
+        grid-column: 1 / -1;
+        min-width: 0;
+    }
+
+    .bento-grid > #photo {
+        aspect-ratio: 1 / 1;
+    }
+
+    .intro-tabs {
+        flex-wrap: wrap;
+    }
+
+    .tech-stack-row {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-small);
+    }
+}
