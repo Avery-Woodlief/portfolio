@@ -10,6 +10,17 @@ import Papers from "./papers/page.jsx";
 import Projects from "./projects/page.jsx";
 import Experiments from "./experiments/page.jsx";
 
+function updateScale() {
+    const width = window.innerWidth;
+    const scale = Math.min(1.8, Math.max(0.9, 0.6 + width / 2400));
+
+    document.documentElement.style.setProperty("--scale", scale);
+}
+
+updateScale();
+
+window.addEventListener("resize", updateScale);
+
 createRoot(document.getElementById("root")).render(
     <HashRouter>
         <Navbar />
