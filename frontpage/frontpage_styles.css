@@ -4,6 +4,8 @@
     gap: var(--grid-gap);
     max-width: var(--max-page-width);
     margin: 0 auto;
+    margin-top: var(--spacing-medium);
+    margin-bottom: var(--spacing-medium);
 }
 
 .card {
@@ -59,6 +61,91 @@
     margin: 0;
 }
 
+/* Introduction Tabs */
+
+.intro-tabs {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-medium);
+
+    border-bottom: var(--border-width) solid var(--border-color);
+}
+
+.intro-tabs button {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+
+    padding: var(--spacing-small) 0;
+    margin-bottom: -1px;
+
+    color: var(--secondary-text);
+    font-family: var(--font-family);
+    font-size: var(--font-size-large);
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        color var(--transition-normal),
+        border-color var(--transition-normal);
+}
+
+.intro-tabs button:hover {
+    color: var(--primary-text-hover);
+}
+
+.intro-tabs button.active {
+    color: var(--primary-text);
+    border-bottom-color: var(--accent-color);
+}
+
+
+/* Introduction Content */
+
+.intro-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-medium);
+}
+
+.intro-content p {
+    margin: 0;
+    color: var(--secondary-text);
+    font-size: var(--font-size-medium);
+    line-height: var(--line-height-relaxed, 1.7);
+}
+
+
+/* Tech Stack */
+
+.tech-stack {
+    display: flex;
+    flex-direction: column;
+}
+
+.tech-stack-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--spacing-medium);
+
+    padding: var(--spacing-medium) 0;
+
+    border-bottom: var(--border-width) solid var(--border-color);
+}
+
+.tech-stack-row:last-child {
+    border-bottom: none;
+}
+
+.tech-stack-row strong {
+    color: var(--primary-text);
+    font-weight: 600;
+}
+
+.tech-stack-row span {
+    color: var(--secondary-text);
+}
 
 #photo {
     grid-column: span 4;

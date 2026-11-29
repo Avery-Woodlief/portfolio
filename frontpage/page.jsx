@@ -36,6 +36,8 @@ export default function FrontPage() {
         documentation: {}
     });
 
+    const [introTab, setIntroTab] = useState("introduction");
+
     useEffect(() => {
         getAllLibraries()
             .then(setLibraries)
@@ -45,27 +47,85 @@ export default function FrontPage() {
     return (
         <main className="bento-grid">
             <section className="card" id="introduction">
-                <h2>Brief Introduction</h2>
 
-                <p>
-                    I am a recent graduate of Texas A&M University, where I earned
-                    a Bachelor of Science in Mathematics, graduating cum laude.
-                    My academic interests include abstract algebra, cryptography,
-                    and computational mathematics. I am also taking classes at Houston Community College.
-                </p>
+                <div className="intro-tabs">
+                    <button
+                        className={introTab === "introduction" ? "active" : ""}
+                        onClick={() => setIntroTab("introduction")}
+                    >
+                        Brief Introduction
+                    </button>
 
-                <p>
-                    I am passionate about software development and enjoy applying
-                    mathematical concepts to solve complex problems and create
-                    practical tools. In my spare time, I explore new technologies,
-                    develop software, and experiment with creative programming projects.
-                </p>
+                    <button
+                        className={introTab === "tech-stack" ? "active" : ""}
+                        onClick={() => setIntroTab("tech-stack")}
+                    >
+                        Tech Stack
+                    </button>
+                </div>
 
-                <p>
-                    I am currently seeking professional opportunities where I can
-                    apply my analytical and technical skills while continuing to
-                    learn and grow.
-                </p>
+                <div className="intro-content">
+
+                    {introTab === "introduction" && (
+                        <>
+                            <p>
+                                I am a recent graduate of Texas A&M University, where I earned
+                                a Bachelor of Science in Mathematics, graduating cum laude.
+                                My academic interests include abstract algebra, cryptography,
+                                and computational mathematics. I am also taking classes at
+                                Houston Community College.
+                            </p>
+
+                            <p>
+                                I am passionate about software development and enjoy applying
+                                mathematical concepts to solve complex problems and create
+                                practical tools. In my spare time, I explore new technologies,
+                                develop software, and experiment with creative programming projects.
+                            </p>
+
+                            <p>
+                                I am currently seeking professional opportunities where I can
+                                apply my analytical and technical skills while continuing to
+                                learn and grow.
+                            </p>
+                        </>
+                    )}
+
+                    {introTab === "tech-stack" && (
+                        <div className="tech-stack">
+                            <div className="tech-stack-row">
+                                <strong>Languages</strong>
+                                <span>Python, JavaScript, HTML, CSS</span>
+                            </div>
+
+                            <div className="tech-stack-row">
+                                <strong>Development Tools</strong>
+                                <span>PyCharm, Jupyter Notebook, GNOME Text Editor</span>
+                            </div>
+
+                            <div className="tech-stack-row">
+                                <strong>Version Control</strong>
+                                <span>Git, GitHub</span>
+                            </div>
+
+                            <div className="tech-stack-row">
+                                <strong>Operating Systems</strong>
+                                <span>Ubuntu Linux, Windows</span>
+                            </div>
+
+                            <div className="tech-stack-row">
+                                <strong>Frameworks</strong>
+                                <span>React, Vite, Flask</span>
+                            </div>
+
+                            <div className="tech-stack-row">
+                                <strong>Deployment</strong>
+                                <span>GitHub Pages, Render</span>
+                            </div>
+                        </div>
+                    )}
+
+                </div>
             </section>
 
             <section className="card" id="photo">
