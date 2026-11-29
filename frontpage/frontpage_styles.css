@@ -516,27 +516,27 @@
     }
 }
 
-/* Mobile */
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 425px) {
     .bento-grid {
-        grid-template-columns: minmax(0, 1fr);
+        display: flex;
+        flex-direction: column;
+        gap: var(--grid-gap);
         padding: var(--spacing-medium);
-        gap: var(--spacing-medium);
+        width: 100%;
+        box-sizing: border-box;
     }
 
-    .bento-grid > #introduction,
-    .bento-grid > #photo,
-    .bento-grid > #education,
-    .bento-grid > #skills,
-    .bento-grid > #papers,
-    .bento-grid > #projects,
-    .bento-grid > #experiments {
-        grid-column: 1 / -1;
+    .bento-grid > .card {
+        width: 100%;
         min-width: 0;
+        max-width: 100%;
+        height: auto;
+        box-sizing: border-box;
     }
 
     .bento-grid > #photo {
         aspect-ratio: 1 / 1;
+        position: relative;
     }
 
     .intro-tabs {
@@ -546,5 +546,15 @@
     .tech-stack-row {
         grid-template-columns: 1fr;
         gap: var(--spacing-small);
+    }
+
+    .library-tags {
+        flex-wrap: wrap;
+    }
+
+    .card p,
+    .card h2,
+    .library-tags a {
+        overflow-wrap: anywhere;
     }
 }

@@ -1,7 +1,7 @@
 :root {
     /* Responsive Scaling */
     --scale: 1;
-    --scale: clamp(0.9, calc(0.6 + 100vw / 2400px), 1.8);
+    --scale: clamp(.9, calc(0.6 + 100vw / 2400px), 1.8);
 
     /* Background */
     --background-color: #121212;
