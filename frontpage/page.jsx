@@ -209,6 +209,10 @@ export default function FrontPage() {
                     A collection of my software development projects,
                     tools, and practical applications of technology.
                 </p>
+                <p>
+                    Below are the libraries I have used in my projects
+                    (click to view the documentation).
+                </p>
 
                 <div className="library-tags">
                     {libraries.projects.map(library => (
@@ -237,6 +241,11 @@ export default function FrontPage() {
                     A collection of experimental software, mathematical
                     explorations, interactive demonstrations, and
                     proofs of concept.
+                </p>
+
+                <p>
+                    Below are the libraries I have used in my experiments
+                    (click to view the documentation).
                 </p>
 
                 <div className="library-tags">
