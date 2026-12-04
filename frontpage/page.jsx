@@ -72,15 +72,16 @@ export default function FrontPage() {
                                 I am a recent graduate of Texas A&M University, where I earned
                                 a Bachelor of Science in Mathematics, graduating cum laude.
                                 My academic interests include abstract algebra, cryptography,
-                                and computational mathematics. I am also taking classes at
-                                Houston Community College.
+                                and computational mathematics.
                             </p>
 
                             <p>
                                 I am passionate about software development and enjoy applying
                                 mathematical concepts to solve complex problems and create
-                                practical tools. In my spare time, I explore new technologies,
+                                practical tools. In my free time, I explore new technologies,
                                 develop software, and experiment with creative programming projects.
+                                I am also taking computer classes at Houston Community College to
+                                expand my knowledge on computer systems, as well as software development.
                             </p>
 
                             <p>
