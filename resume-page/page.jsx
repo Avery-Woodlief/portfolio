@@ -8,7 +8,7 @@ export default function Resume() {
                 <div id="contact_box">
                     <p style={{ textAlign: "center" }} id="desktop_contact_box">
                     Houston, TX<br />
-                    (979) 344-9315 |
+
                     <a href="mailto:averywoodlief@gmail.com">averywoodlief@gmail.com</a>
                     </p>
 
