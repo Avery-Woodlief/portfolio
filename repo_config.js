@@ -43,5 +43,8 @@ export const repoConfig = {
     },
     "EyeMe-Project":{
         category: "hidden"
+    },
+    "bit_puzzle":{
+        category: "project"
     }
 };

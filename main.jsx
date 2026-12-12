@@ -9,6 +9,7 @@ import Resume from "./resume-page/page.jsx";
 import Papers from "./papers/page.jsx";
 import Projects from "./projects/page.jsx";
 import Experiments from "./experiments/page.jsx";
+import BitGrid from "./games/bit-grid/BitGrid.jsx";
 
 function updateScale() {
     const width = window.innerWidth;
@@ -31,6 +32,7 @@ createRoot(document.getElementById("root")).render(
             <Route path="/papers" element={<Papers />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/experiments" element={<Experiments />} />
+            <Route path="/games/bit-grid" element={<BitGrid />} />
         </Routes>
     </HashRouter>
 );

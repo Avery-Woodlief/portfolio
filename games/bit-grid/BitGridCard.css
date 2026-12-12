@@ -1,0 +1,38 @@
+.bit-grid-card {
+    display: block;
+    padding: 24px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--card-color);
+    color: var(--primary-text);
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 200ms, border-color 200ms;
+}
+
+.bit-grid-card:hover {
+    background-color: var(--card-color-hover);
+    border-color: var(--border-color-hover);
+}
+
+.bit-grid-card h2 {
+    margin-top: 0;
+}
+
+.bit-grid-card p {
+    color: var(--secondary-text);
+    line-height: 1.5;
+}
+
+.bit-grid-play-button {
+    display: inline-block;
+    padding: 8px 16px;
+    margin-top: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.bit-grid-card:hover .bit-grid-play-button {
+    background-color: var(--card-color-active);
+}
