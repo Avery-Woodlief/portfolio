@@ -1,54 +1,89 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import "./BitGrid.css";
 
 export default function BitGrid() {
+    const GAME_WIDTH = 850;
+    const GAME_HEIGHT = 600;
+
+    const viewportRef = useRef(null);
+
     const [zoom, setZoom] = useState(1);
+    const [baseScale, setBaseScale] = useState(1);
 
-    const zoomIn = () => {
-        setZoom(z => Math.min(3, z + 0.1));
-    };
+    useEffect(() => {
+        const viewport = viewportRef.current;
 
-    const zoomOut = () => {
-        setZoom(z => Math.max(0.5, z - 0.1));
-    };
+        const resize = () => {
+            setBaseScale(viewport.clientWidth / GAME_WIDTH);
+        };
 
-    const resetZoom = () => {
-        setZoom(1);
-    };
+        const observer = new ResizeObserver(resize);
+
+        observer.observe(viewport);
+        resize();
+
+        return () => observer.disconnect();
+    }, []);
+
+    const scale = baseScale * zoom;
 
     return (
         <div className="bit-grid-container">
 
             <div className="bit-grid-controls">
-                <button onClick={zoomOut}>−</button>
+
+                <button onClick={() =>
+                    setZoom(z => Math.max(0.5, z - 0.1))
+                }>
+                    −
+                </button>
 
                 <span>{Math.round(zoom * 100)}%</span>
 
-                <button onClick={zoomIn}>+</button>
+                <button onClick={() =>
+                    setZoom(z => Math.min(3, z + 0.1))
+                }>
+                    +
+                </button>
 
-                <button onClick={resetZoom}>Reset</button>
+                <button onClick={() => setZoom(1)}>
+                    Fit
+                </button>
 
                 <input
                     type="range"
+                    aria-label="Game zoom"
                     min="0.5"
                     max="3"
                     step="0.05"
                     value={zoom}
                     onChange={e => setZoom(Number(e.target.value))}
                 />
+
             </div>
 
-            <div className="bit-grid-viewport">
-                <iframe
-                    src={`${import.meta.env.BASE_URL}games/bit-grid/index.html`}
-                    title="Bit Grid"
-                    className="bit-grid-frame"
+            <div className="bit-grid-viewport" ref={viewportRef}>
+
+                <div
+                    className="bit-grid-stage"
                     style={{
-                        width: `${850 * zoom}px`,
-                        height: `${600 * zoom}px`
+                        width: GAME_WIDTH * scale,
+                        height: GAME_HEIGHT * scale
                     }}
-                    allowFullScreen
-                />
+                >
+                    <iframe
+                        src={`${import.meta.env.BASE_URL}games/bit-grid/index.html`}
+                        title="Bit Grid"
+                        className="bit-grid-frame"
+                        style={{
+                            width: GAME_WIDTH,
+                            height: GAME_HEIGHT,
+                            transform: `scale(${scale})`
+                        }}
+                        allowFullScreen
+                    />
+                </div>
+
             </div>
 
         </div>

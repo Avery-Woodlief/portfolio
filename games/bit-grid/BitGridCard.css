@@ -1,38 +1,75 @@
-.bit-grid-card {
-    display: block;
-    padding: 24px;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    background-color: var(--card-color);
-    color: var(--primary-text);
-    text-decoration: none;
-    cursor: pointer;
-    transition: background-color 200ms, border-color 200ms;
+.bit-grid-container {
+    width: 100%;
+    min-width: 0;
 }
 
-.bit-grid-card:hover {
-    background-color: var(--card-color-hover);
-    border-color: var(--border-color-hover);
+.bit-grid-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
 }
 
-.bit-grid-card h2 {
-    margin-top: 0;
-}
-
-.bit-grid-card p {
-    color: var(--secondary-text);
-    line-height: 1.5;
-}
-
-.bit-grid-play-button {
-    display: inline-block;
-    padding: 8px 16px;
-    margin-top: 12px;
-    border: 1px solid var(--border-color);
+.bit-grid-controls button {
+    background: var(--card-color, #1e1e1e);
+    color: var(--primary-text, #d0d0d0);
+    border: 1px solid var(--border-color, #333333);
     border-radius: 6px;
-    font-weight: bold;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 16px;
+    cursor: pointer;
 }
 
-.bit-grid-card:hover .bit-grid-play-button {
-    background-color: var(--card-color-active);
+.bit-grid-controls button:hover {
+    background: var(--card-color-hover, #292929);
+}
+
+.bit-grid-controls span {
+    min-width: 55px;
+    text-align: center;
+}
+
+.bit-grid-controls input {
+    width: 150px;
+    max-width: 100%;
+    accent-color: #8b9dc3;
+}
+
+.bit-grid-viewport {
+    width: 100%;
+    max-height: 80dvh;
+    overflow: auto;
+}
+
+.bit-grid-stage {
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto;
+    flex-shrink: 0;
+}
+
+.bit-grid-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    border: none;
+    max-width: none;
+    max-height: none;
+    transform-origin: top left;
+}
+
+@media (max-width: 600px) {
+    .bit-grid-controls {
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .bit-grid-controls input {
+        flex-basis: 80%;
+    }
 }
