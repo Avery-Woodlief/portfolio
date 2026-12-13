@@ -1,17 +1,51 @@
 .bit-grid-container {
+    width: 100%;
+    min-width: 0;
+}
+
+.bit-grid-controls {
     display: flex;
     justify-content: center;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px;
+}
+
+.bit-grid-controls button {
+    background: var(--card-color, #1e1e1e);
+    color: var(--primary-text, #d0d0d0);
+    border: 1px solid var(--border-color, #333333);
+    border-radius: 6px;
+    padding: 8px 16px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.bit-grid-controls button:hover {
+    background: var(--card-color-hover, #292929);
+}
+
+.bit-grid-controls span {
+    min-width: 55px;
+    text-align: center;
+}
+
+.bit-grid-controls input {
+    cursor: pointer;
+    accent-color: var(--accent-color, #8b9dc3);
+}
+
+.bit-grid-viewport {
     width: 100%;
-    padding: 16px 0;
+    max-height: 85dvh;
+    overflow: auto;
 }
 
 .bit-grid-frame {
     display: block;
-    width: 600px;
-    max-width: 100%;
-    aspect-ratio: 1 / 1;
-    border: 1px solid #333333;
-    border-radius: 8px;
-    background-color: #121212;
+    max-width: none;
+    max-height: none;
+    margin: 0 auto;
+    border: none;
 }
