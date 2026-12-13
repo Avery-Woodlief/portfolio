@@ -6,7 +6,7 @@ Loading bit_puzzle_web from bit_puzzle_web.apk
     Template Version : 0.9.3
     Python  : 3.12
     CDN URL : https://pygame-web.github.io/cdn/0.9.3/
-    Screen  : 1280x720
+    Screen  : 850x600
     Title   : bit_puzzle_web
     Folder  : bit_puzzle_web
     Authors : pgw
@@ -23,7 +23,7 @@ from pathlib import Path
 # do not rename
 async def custom_site():
     import embed
-    platform.document.body.style.background = "#7f7f7f"
+    platform.document.body.style.background = "#141414"
 
     platform.window.transfer.hidden = true
     platform.window.canvas.style.visibility = "visible"
@@ -156,9 +156,9 @@ config = {
     cdn : "https://pygame-web.github.io/cdn/0.9.3/",
     autorun : 1,
     PYBUILD : "3.12",
-    fb_ar   :  1.77,
-    fb_width : "1280",
-    fb_height : "720"
+    fb_ar   :  1.4166666666666667,
+    fb_width : "850",
+    fb_height : "600"
 }
 
 function show_infobox() {
@@ -182,7 +182,7 @@ function show_infobox() {
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="viewport" content="height=device-height, initial-scale=1.0">
+
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes"/>
 
@@ -219,28 +219,23 @@ function show_infobox() {
 
         /* the canvas *must not* have any border or padding, or mouse coords will be wrong */
         /* average size of droid screen 470dp x 320dp  */
-        canvas.emscripten {
-            border: 0px none;
-            background-color: transparent;
-            width: 100%;
-            height: 100%;
-            z-index: 5;
-
-            padding: 0;
-            margin: 0 auto;
-
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            right: 0;
+        html, body {
+            width: 100%; height: 100%; margin: 0; padding: 0;
+            overflow: hidden; background: #141414 !important;
+            font-family: arial, sans-serif;
         }
-
-        body {
-            font-family: arial;
-            margin: 0;
-            padding: none;
-            background-color:powderblue;
+        canvas.emscripten { border: 0; padding: 0; background: transparent; z-index: 5; }
+        canvas#canvas {
+            position: absolute !important;
+            top: 50% !important; left: 50% !important;
+            right: auto !important; bottom: auto !important;
+            transform: translate(-50%, -50%) !important;
+            width: min(100vw, calc(100vh * 850 / 600)) !important;
+            height: min(100vh, calc(100vw * 600 / 850)) !important;
+            max-width: none !important; max-height: none !important;
+            margin: 0 !important;
+            aspect-ratio: 850 / 600;
+            touch-action: none;
         }
 
         .topright{
@@ -307,8 +302,8 @@ height="1px"
     </canvas>
 
     <canvas class="emscripten" id="canvas3d"
-width="1280px"
-height="720px"
+width="850"
+height="600"
     oncontextmenu="event.preventDefault()" tabindex=1 hidden>
     </canvas>
 
