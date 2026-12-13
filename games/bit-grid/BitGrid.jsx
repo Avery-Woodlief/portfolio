@@ -9,6 +9,7 @@ export default function BitGrid() {
 
     const [zoom, setZoom] = useState(1);
     const [baseScale, setBaseScale] = useState(1);
+    const [panMode, setPanMode] = useState(false);
 
     useEffect(() => {
         const viewport = viewportRef.current;
@@ -46,8 +47,19 @@ export default function BitGrid() {
                     +
                 </button>
 
-                <button onClick={() => setZoom(1)}>
+                <button onClick={() => {
+                    setZoom(1);
+                    viewportRef.current.scrollTo(0, 0);
+                }}>
                     Fit
+                </button>
+
+                <button
+                    className={panMode ? "active" : ""}
+                    onClick={() => setPanMode(p => !p)}
+                    aria-pressed={panMode}
+                >
+                    {panMode ? "Pan Mode" : "Play Mode"}
                 </button>
 
                 <input
@@ -62,8 +74,10 @@ export default function BitGrid() {
 
             </div>
 
-            <div className="bit-grid-viewport" ref={viewportRef}>
-
+            <div
+                className="bit-grid-viewport"
+                ref={viewportRef}
+            >
                 <div
                     className="bit-grid-stage"
                     style={{
@@ -78,12 +92,12 @@ export default function BitGrid() {
                         style={{
                             width: GAME_WIDTH,
                             height: GAME_HEIGHT,
-                            transform: `scale(${scale})`
+                            transform: `scale(${scale})`,
+                            pointerEvents: panMode ? "none" : "auto"
                         }}
                         allowFullScreen
                     />
                 </div>
-
             </div>
 
         </div>

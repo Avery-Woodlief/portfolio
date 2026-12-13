@@ -1,6 +1,8 @@
 .bit-grid-container {
     width: 100%;
+    max-width: 100%;
     min-width: 0;
+    box-sizing: border-box;
 }
 
 .bit-grid-controls {
@@ -8,7 +10,7 @@
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 8px;
     padding: 12px;
 }
 
@@ -17,7 +19,9 @@
     color: var(--primary-text, #d0d0d0);
     border: 1px solid var(--border-color, #333333);
     border-radius: 6px;
-    padding: 8px 16px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 12px;
     font-size: 16px;
     cursor: pointer;
 }
@@ -26,26 +30,60 @@
     background: var(--card-color-hover, #292929);
 }
 
+.bit-grid-controls button.active {
+    background: #8b9dc3;
+    color: #121212;
+}
+
 .bit-grid-controls span {
     min-width: 55px;
     text-align: center;
 }
 
 .bit-grid-controls input {
-    cursor: pointer;
-    accent-color: var(--accent-color, #8b9dc3);
+    width: 150px;
+    max-width: 100%;
+    accent-color: #8b9dc3;
 }
 
 .bit-grid-viewport {
+    position: relative;
     width: 100%;
-    max-height: 85dvh;
+    max-width: 100%;
+    max-height: 75dvh;
     overflow: auto;
+    touch-action: pan-x pan-y;
+    overscroll-behavior: contain;
+    border: 1px solid var(--border-color, #333333);
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.bit-grid-stage {
+    position: relative;
+    overflow: hidden;
+    margin-inline: auto;
+    flex-shrink: 0;
 }
 
 .bit-grid-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
     display: block;
+    border: none;
     max-width: none;
     max-height: none;
-    margin: 0 auto;
-    border: none;
+    transform-origin: top left;
+}
+
+@media (max-width: 600px) {
+    .bit-grid-controls {
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .bit-grid-controls input {
+        flex-basis: 85%;
+    }
 }
