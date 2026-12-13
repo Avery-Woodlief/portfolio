@@ -1,36 +1,129 @@
 import { useState, useEffect, useRef } from "react";
 import "./BitGrid.css";
 
-export default function BitGrid() {
-    const GAME_WIDTH = 850;
-    const GAME_HEIGHT = 600;
+const GAME_WIDTH = 850;
+const GAME_HEIGHT = 600;
 
+export default function BitGrid() {
+    const containerRef = useRef(null);
     const viewportRef = useRef(null);
 
     const [zoom, setZoom] = useState(1);
     const [baseScale, setBaseScale] = useState(1);
     const [panMode, setPanMode] = useState(false);
+    const [fullscreen, setFullscreen] = useState(false);
+    const [fallbackFullscreen, setFallbackFullscreen] = useState(false);
 
+    // Automatically resize the game.
     useEffect(() => {
         const viewport = viewportRef.current;
 
         const resize = () => {
-            setBaseScale(viewport.clientWidth / GAME_WIDTH);
+            const width = viewport.clientWidth;
+            const height = viewport.clientHeight;
+
+            if (width > 0 && height > 0) {
+                setBaseScale(
+                    Math.min(
+                        width / GAME_WIDTH,
+                        height / GAME_HEIGHT
+                    )
+                );
+            }
         };
 
         const observer = new ResizeObserver(resize);
 
         observer.observe(viewport);
+        window.addEventListener("resize", resize);
+
         resize();
 
-        return () => observer.disconnect();
+        return () => {
+            observer.disconnect();
+            window.removeEventListener("resize", resize);
+        };
     }, []);
 
+    // Detect native fullscreen changes.
+    useEffect(() => {
+        const handleFullscreenChange = () => {
+            setFullscreen(
+                document.fullscreenElement === containerRef.current
+            );
+
+            setZoom(1);
+        };
+
+        document.addEventListener(
+            "fullscreenchange",
+            handleFullscreenChange
+        );
+
+        return () => {
+            document.removeEventListener(
+                "fullscreenchange",
+                handleFullscreenChange
+            );
+        };
+    }, []);
+
+    // Prevent background scrolling in fallback fullscreen.
+    useEffect(() => {
+        if (!fallbackFullscreen) return;
+
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+
+        const handleEscape = event => {
+            if (event.key === "Escape") {
+                setFallbackFullscreen(false);
+                setZoom(1);
+            }
+        };
+
+        window.addEventListener("keydown", handleEscape);
+
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            window.removeEventListener("keydown", handleEscape);
+        };
+    }, [fallbackFullscreen]);
+
+    const toggleFullscreen = async () => {
+        if (fallbackFullscreen) {
+            setFallbackFullscreen(false);
+        } else if (document.fullscreenElement === containerRef.current) {
+            await document.exitFullscreen();
+        } else {
+            try {
+                await containerRef.current.requestFullscreen();
+            } catch {
+                setFallbackFullscreen(true);
+            }
+        }
+
+        setZoom(1);
+        setPanMode(false);
+    };
+
+    const resetZoom = () => {
+        setZoom(1);
+        viewportRef.current.scrollTo(0, 0);
+    };
+
     const scale = baseScale * zoom;
+    const isFullscreen = fullscreen || fallbackFullscreen;
 
     return (
-        <div className="bit-grid-container">
-
+        <div
+            ref={containerRef}
+            className={
+                `bit-grid-container ${
+                    fallbackFullscreen ? "fallback-fullscreen" : ""
+                }`
+            }
+        >
             <div className="bit-grid-controls">
 
                 <button onClick={() =>
@@ -47,10 +140,7 @@ export default function BitGrid() {
                     +
                 </button>
 
-                <button onClick={() => {
-                    setZoom(1);
-                    viewportRef.current.scrollTo(0, 0);
-                }}>
+                <button onClick={resetZoom}>
                     Fit
                 </button>
 
@@ -60,6 +150,10 @@ export default function BitGrid() {
                     aria-pressed={panMode}
                 >
                     {panMode ? "Pan Mode" : "Play Mode"}
+                </button>
+
+                <button onClick={toggleFullscreen}>
+                    {isFullscreen ? "Exit Fullscreen" : "⛶ Fullscreen"}
                 </button>
 
                 <input
@@ -75,31 +169,34 @@ export default function BitGrid() {
             </div>
 
             <div
-                className="bit-grid-viewport"
                 ref={viewportRef}
+                className="bit-grid-viewport"
             >
-                <div
-                    className="bit-grid-stage"
-                    style={{
-                        width: GAME_WIDTH * scale,
-                        height: GAME_HEIGHT * scale
-                    }}
-                >
-                    <iframe
-                        src={`${import.meta.env.BASE_URL}games/bit-grid/index.html`}
-                        title="Bit Grid"
-                        className="bit-grid-frame"
+                <div className="bit-grid-scroll-area">
+
+                    <div
+                        className="bit-grid-stage"
                         style={{
-                            width: GAME_WIDTH,
-                            height: GAME_HEIGHT,
-                            transform: `scale(${scale})`,
-                            pointerEvents: panMode ? "none" : "auto"
+                            width: GAME_WIDTH * scale,
+                            height: GAME_HEIGHT * scale
                         }}
-                        allowFullScreen
-                    />
+                    >
+                        <iframe
+                            src={`${import.meta.env.BASE_URL}games/bit-grid/index.html`}
+                            title="Bit Grid"
+                            className="bit-grid-frame"
+                            style={{
+                                width: GAME_WIDTH,
+                                height: GAME_HEIGHT,
+                                transform: `scale(${scale})`,
+                                pointerEvents: panMode ? "none" : "auto"
+                            }}
+                            allowFullScreen
+                        />
+                    </div>
+
                 </div>
             </div>
-
         </div>
     );
 }

@@ -1,15 +1,53 @@
 .bit-grid-container {
+    display: flex;
+    flex-direction: column;
+
     width: 100%;
     max-width: 100%;
     min-width: 0;
+
+    height: 85dvh;
+
     box-sizing: border-box;
+    background: var(--background-color, #121212);
 }
+
+/* Fullscreen */
+
+.bit-grid-container:fullscreen,
+.bit-grid-container.fallback-fullscreen {
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+
+    margin: 0;
+    border: none;
+    border-radius: 0;
+
+    background: #121212;
+
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+}
+
+.bit-grid-container.fallback-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+}
+
+/* Controls */
 
 .bit-grid-controls {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
+
+    flex-shrink: 0;
+
     gap: 8px;
     padding: 12px;
 }
@@ -17,10 +55,13 @@
 .bit-grid-controls button {
     background: var(--card-color, #1e1e1e);
     color: var(--primary-text, #d0d0d0);
+
     border: 1px solid var(--border-color, #333333);
     border-radius: 6px;
+
     min-height: 44px;
     min-width: 44px;
+
     padding: 8px 12px;
     font-size: 16px;
     cursor: pointer;
@@ -46,44 +87,94 @@
     accent-color: #8b9dc3;
 }
 
+/* Game viewport */
+
 .bit-grid-viewport {
     position: relative;
+
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+
     width: 100%;
-    max-width: 100%;
-    max-height: 75dvh;
+
     overflow: auto;
-    touch-action: pan-x pan-y;
     overscroll-behavior: contain;
-    border: 1px solid var(--border-color, #333333);
-    border-radius: 8px;
-    box-sizing: border-box;
+    touch-action: pan-x pan-y;
 }
+
+/* Allows centering without clipping oversized content */
+
+.bit-grid-scroll-area {
+    display: flex;
+
+    width: max-content;
+    height: max-content;
+
+    min-width: 100%;
+    min-height: 100%;
+}
+
+/* Scaled game container */
 
 .bit-grid-stage {
     position: relative;
-    overflow: hidden;
-    margin-inline: auto;
     flex-shrink: 0;
+
+    margin: auto;
+    overflow: hidden;
 }
+
+/* Game iframe */
 
 .bit-grid-frame {
     position: absolute;
+
     top: 0;
     left: 0;
+
     display: block;
+
     border: none;
     max-width: none;
     max-height: none;
+
     transform-origin: top left;
 }
+
+/* Mobile devices */
 
 @media (max-width: 600px) {
     .bit-grid-controls {
         gap: 6px;
-        padding: 8px;
+        padding: 6px;
+    }
+
+    .bit-grid-controls button {
+        padding: 6px 10px;
+        font-size: 14px;
     }
 
     .bit-grid-controls input {
-        flex-basis: 85%;
+        flex-basis: 80%;
+    }
+}
+
+/* Phones in landscape orientation */
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .bit-grid-controls {
+        padding: 4px;
+        gap: 6px;
+    }
+
+    .bit-grid-controls button {
+        min-height: 36px;
+        padding: 4px 10px;
+    }
+
+    .bit-grid-controls input {
+        flex-basis: auto;
+        width: 100px;
     }
 }
