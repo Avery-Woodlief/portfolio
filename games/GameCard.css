@@ -1,38 +1,58 @@
-.sudoku-card {
+.game-card {
     display: block;
+    box-sizing: border-box;
     padding: 24px;
+
     border: 1px solid var(--border-color);
     border-radius: 8px;
+
     background-color: var(--card-color);
     color: var(--primary-text);
+
     text-decoration: none;
     cursor: pointer;
+
     transition: background-color 200ms, border-color 200ms;
 }
 
-.sudoku-card:hover {
+.game-card:hover {
     background-color: var(--card-color-hover);
     border-color: var(--border-color-hover);
 }
 
-.sudoku-card h2 {
+.game-card:active {
+    background-color: var(--card-color-active);
+    border-color: var(--border-color-active);
+}
+
+.game-card h2 {
     margin-top: 0;
 }
 
-.sudoku-card p {
+.game-card p {
     color: var(--secondary-text);
     line-height: 1.5;
 }
 
-.sudoku-card-action {
+.game-card-play-button {
     display: inline-block;
     padding: 8px 16px;
     margin-top: 12px;
+
     border: 1px solid var(--border-color);
     border-radius: 6px;
+
     font-weight: bold;
+
+    transition: background-color 200ms, border-color 200ms;
 }
 
-.sudoku-card:hover .sudoku-card-action {
+.game-card:hover .game-card-play-button {
     background-color: var(--card-color-active);
+    border-color: var(--border-color-hover);
+}
+
+.game-card:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 3px;
 }

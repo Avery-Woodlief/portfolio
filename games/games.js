@@ -1,0 +1,22 @@
+const games = [
+    {
+        id: "bit-grid",
+        title: "Bit Grid",
+        description: "A mathematical puzzle where players flip a selection of binary squares. The goal is to make the entire board one single color.",
+        path: "/games/bit-grid"
+    },
+    {
+        id: "sudoku",
+        title: "Sudoku",
+        description: "Complete the 9 × 9 grid using logic. Choose Easy, Medium, or Hard and play with keyboard or touchscreen controls.",
+        path: "/games/sudoku"
+    },
+    {
+        id: "sorcery-stones",
+        title: "Sorcery Stones",
+        description: "Match stones, accumulate points, and advance through increasingly challenging levels.",
+        path: "/games/sorcery-stones"
+    }
+];
+
+export default games;
