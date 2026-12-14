@@ -1,18 +1,38 @@
 .sudoku-card {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+    display: block;
     padding: 24px;
-    box-sizing: border-box;
-    background: var(--card-color, #1e1e1e);
-    border: 1px solid var(--border-color, #333);
-    border-radius: 12px;
-    color: var(--primary-text, #d0d0d0);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--card-color);
+    color: var(--primary-text);
     text-decoration: none;
-    transition: background 200ms, border-color 200ms;
+    cursor: pointer;
+    transition: background-color 200ms, border-color 200ms;
 }
-.sudoku-card:hover { background: var(--card-color-hover, #292929); border-color: var(--border-color-hover, #505050); }
-.sudoku-card h2 { margin: 0; }
-.sudoku-card p { margin: 0; line-height: 1.5; color: var(--secondary-text, #909090); }
-.sudoku-card-action { margin-top: auto; color: var(--accent-color, #8b9dc3); font-weight: 600; }
-.sudoku-card:focus-visible { outline: 2px solid var(--accent-color, #8b9dc3); }
+
+.sudoku-card:hover {
+    background-color: var(--card-color-hover);
+    border-color: var(--border-color-hover);
+}
+
+.sudoku-card h2 {
+    margin-top: 0;
+}
+
+.sudoku-card p {
+    color: var(--secondary-text);
+    line-height: 1.5;
+}
+
+.sudoku-card-action {
+    display: inline-block;
+    padding: 8px 16px;
+    margin-top: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.sudoku-card:hover .sudoku-card-action {
+    background-color: var(--card-color-active);
+}
