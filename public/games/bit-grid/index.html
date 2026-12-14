@@ -190,18 +190,77 @@ function show_infobox() {
     <link rel="icon" type="image/png" href="favicon.png" sizes="16x16">
 
     <style>
-        #status {
-            display: inline-block;
-            vertical-align: top;
-            margin-top: 20px;
-            margin-left: 30px;
-            font-weight: bold;
-            color: rgb(120, 120, 120);
+        #transfer {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+
+            width: 90%;
+            max-width: 500px;
+
+            text-align: center;
+            z-index: 100;
         }
 
+        #transfer[hidden] {
+            display: none !important;
+        }
+
+        #status {
+            display: block;
+            margin-bottom: 20px;
+
+            font-size: 18px;
+            font-weight: bold;
+            color: #d0d0d0;
+        }
+
+        /* Preserve the original Pygbag progress element */
         #progress {
-            height: 20px;
-            width: 300px;
+            display: none;
+        }
+
+        /* Snake animation settings */
+        .snake-loader {
+            --block-size: 24px;
+            --snake-length: 7;
+            --speed: 85ms;
+            --state-1: #dc3232;
+            --state-2: #3264dc;
+
+            position: relative;
+
+            width: 100%;
+            height: calc(var(--block-size) * 2);
+
+            overflow: hidden;
+            background: #1e1e1e;
+
+            background-image:
+                linear-gradient(to right, #333 1px, transparent 1px),
+                linear-gradient(to bottom, #333 1px, transparent 1px);
+
+            background-size:
+                var(--block-size) var(--block-size);
+
+            border: 1px solid #333;
+        }
+
+        .snake-block {
+            position: absolute;
+
+            width: var(--block-size);
+            height: var(--block-size);
+
+            box-sizing: border-box;
+            border: 1px solid #141414;
+
+            background: var(--state-2);
+        }
+
+        .snake-block.head {
+            background: var(--state-1);
         }
 
         #infobox {
@@ -285,12 +344,16 @@ function show_infobox() {
 
 <body>
 
-    <div id="transfer" align=center>
-<!--        <div class="spinner" id='spinner'></div> -->
-        <div class="emscripten" id="status">Downloading...</div>
-        <div class="emscripten">
-            <progress value="0" max="100" id="progress"></progress>
+    <div id="transfer">
+
+        <div id="status">Loading Bit Grid...</div>
+
+        <div class="snake-loader" id="snake-loader"
+             aria-hidden="true">
         </div>
+
+        <progress value="0" max="100" id="progress"></progress>
+
     </div>
 
 
@@ -426,6 +489,97 @@ frameborder="1"
     function frame_online(url) {
         window.frames["iframe"].location = url;
     }
+
+    function initializeSnakeLoader() {
+        const loader = document.getElementById("snake-loader");
+        const transfer = document.getElementById("transfer");
+
+        const styles = getComputedStyle(loader);
+
+        const blockSize = parseFloat(
+            styles.getPropertyValue("--block-size")
+        );
+
+        const snakeLength = parseInt(
+            styles.getPropertyValue("--snake-length")
+        );
+
+        const speed = parseFloat(
+            styles.getPropertyValue("--speed")
+        );
+
+        let step = 0;
+
+        const blocks = [];
+
+        for (let i = 0; i < snakeLength; i++) {
+            const block = document.createElement("div");
+
+            block.className = "snake-block";
+
+            if (i === 0) {
+                block.classList.add("head");
+            }
+
+            block.style.opacity = 1 - (i / snakeLength) * 0.65;
+
+            loader.appendChild(block);
+            blocks.push(block);
+        }
+
+        function getPosition(index) {
+            const column = Math.floor(index / 2);
+            const position = ((index % 4) + 4) % 4;
+
+            const row = position === 0 || position === 3
+                ? 0
+                : 1;
+
+            return {
+                x: column * blockSize,
+                y: row * blockSize
+            };
+        }
+
+        function animate() {
+            if (transfer.hidden) return;
+
+            const columns = Math.ceil(
+                loader.clientWidth / blockSize
+            );
+
+            blocks.forEach((block, i) => {
+                const position = getPosition(step - i);
+
+                block.style.left = `${position.x}px`;
+                block.style.top = `${position.y}px`;
+            });
+
+            step++;
+
+            if (step >= columns * 2 + snakeLength) {
+                step = 0;
+            }
+        }
+
+        animate();
+
+        const interval = setInterval(animate, speed);
+
+        const observer = new MutationObserver(() => {
+            if (transfer.hidden) {
+                clearInterval(interval);
+                observer.disconnect();
+            }
+        });
+
+        observer.observe(transfer, {
+            attributes: true,
+            attributeFilter: ["hidden"]
+        });
+    }
+
+    initializeSnakeLoader();
 
     </script>
 
