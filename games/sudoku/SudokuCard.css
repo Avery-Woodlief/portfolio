@@ -1,0 +1,18 @@
+.sudoku-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    box-sizing: border-box;
+    background: var(--card-color, #1e1e1e);
+    border: 1px solid var(--border-color, #333);
+    border-radius: 12px;
+    color: var(--primary-text, #d0d0d0);
+    text-decoration: none;
+    transition: background 200ms, border-color 200ms;
+}
+.sudoku-card:hover { background: var(--card-color-hover, #292929); border-color: var(--border-color-hover, #505050); }
+.sudoku-card h2 { margin: 0; }
+.sudoku-card p { margin: 0; line-height: 1.5; color: var(--secondary-text, #909090); }
+.sudoku-card-action { margin-top: auto; color: var(--accent-color, #8b9dc3); font-weight: 600; }
+.sudoku-card:focus-visible { outline: 2px solid var(--accent-color, #8b9dc3); }

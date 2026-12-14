@@ -1,0 +1,48 @@
+.sudoku-game {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 85dvh;
+    min-height: 0;
+    box-sizing: border-box;
+    background: var(--background-color, #121212);
+    color: var(--primary-text, #d0d0d0);
+}
+.sudoku-game:fullscreen, .sudoku-game.sudoku-overlay {
+    width: 100%;
+    height: 100dvh;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.sudoku-overlay { position: fixed; inset: 0; z-index: 99999; }
+.sudoku-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px;
+    flex-shrink: 0;
+}
+.sudoku-toolbar button {
+    background: var(--card-color, #1e1e1e);
+    color: var(--primary-text, #d0d0d0);
+    border: 1px solid var(--border-color, #333);
+    border-radius: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font: inherit;
+    touch-action: manipulation;
+}
+.sudoku-toolbar button:hover, .sudoku-toolbar button[aria-pressed='true'] { background: var(--card-color-hover, #292929); }
+.sudoku-toolbar button:focus-visible { outline: 2px solid var(--accent-color, #8b9dc3); }
+.sudoku-zoom-label { color: var(--primary-text, #d0d0d0); min-width: 44px; text-align: center; }
+.sudoku-toolbar input { width: 110px; accent-color: var(--accent-color, #8b9dc3); }
+.sudoku-viewport { flex: 1; min-width: 0; min-height: 0; overflow: auto; touch-action: pan-x pan-y; }
+.sudoku-scroll-area { display: flex; align-items: center; justify-content: center; min-width: 100%; min-height: 100%; }
+.sudoku-stage { position: relative; flex: none; overflow: hidden; }
+.sudoku-stage iframe { position: absolute; top: 0; left: 0; border: 0; display: block; transform-origin: top left; }
+@media (max-width: 600px), (max-height: 500px) {
+    .sudoku-toolbar { gap: 5px; padding: 5px; }
+    .sudoku-toolbar button { padding: 7px 8px; font-size: 12px; }
+    .sudoku-toolbar input { width: 85px; }
+}

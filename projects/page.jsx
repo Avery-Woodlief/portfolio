@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { getProjects } from "./github.js";
 import "./project_styles.css";
 import BitGridCard from "../games/bit-grid/BitGridCard.jsx";
+import SudokuCard from '../games/sudoku/SudokuCard.jsx';
 
 export default function Projects() {
     const [repos, setRepos] = useState([]);
@@ -20,6 +21,7 @@ export default function Projects() {
     return (
         <main className="projects-page">
             <BitGridCard />
+            <SudokuCard />
             <header className="projects-header">
                 <h1>Projects</h1>
                 <p>A collection of my software development projects, tools, and practical applications of technology.</p>
