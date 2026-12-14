@@ -11,6 +11,7 @@ import Projects from "./projects/page.jsx";
 import Experiments from "./experiments/page.jsx";
 import BitGrid from "./games/bit-grid/BitGrid.jsx";
 import Sudoku from './games/sudoku/Sudoku.jsx';
+import SorceryStones from "./games/sorcery-stones/SorceryStones.jsx";
 
 function updateScale() {
     const width = window.innerWidth;
@@ -35,6 +36,7 @@ createRoot(document.getElementById("root")).render(
             <Route path="/experiments" element={<Experiments />} />
             <Route path="/games/bit-grid" element={<BitGrid />} />
             <Route path="/games/sudoku" element={<Sudoku />} />
+            <Route path="/games/sorcery-stones" element={<SorceryStones />} />
         </Routes>
     </HashRouter>
 );

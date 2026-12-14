@@ -46,6 +46,11 @@
     color: var(--secondary-text);
     font-size: var(--font-size-small);
 }
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 16px;
+}
 @media (max-width: 600px) {
     .projects-page, .project-card { padding: var(--spacing-medium); }
 }
