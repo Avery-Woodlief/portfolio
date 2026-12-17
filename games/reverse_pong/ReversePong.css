@@ -1,0 +1,111 @@
+.reverse-pong-game {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 85dvh;
+    min-height: 0;
+    box-sizing: border-box;
+    background: var(--background-color, #121212);
+    color: var(--primary-text, #d0d0d0);
+}
+
+.reverse-pong-game:fullscreen,
+.reverse-pong-game.reverse-pong-overlay {
+    width: 100%;
+    height: 100dvh;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.reverse-pong-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+}
+
+.reverse-pong-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px;
+    flex-shrink: 0;
+}
+
+.reverse-pong-toolbar button {
+    background: var(--card-color, #1e1e1e);
+    color: var(--primary-text, #d0d0d0);
+    border: 1px solid var(--border-color, #333);
+    border-radius: 5px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font: inherit;
+    touch-action: manipulation;
+}
+
+.reverse-pong-toolbar button:hover,
+.reverse-pong-toolbar button[aria-pressed='true'] {
+    background: var(--card-color-hover, #292929);
+}
+
+.reverse-pong-toolbar button:focus-visible {
+    outline: 2px solid var(--accent-color, #8b9dc3);
+}
+
+.reverse-pong-zoom-label {
+    color: var(--primary-text, #d0d0d0);
+    min-width: 44px;
+    text-align: center;
+}
+
+.reverse-pong-toolbar input {
+    width: 110px;
+    accent-color: var(--accent-color, #8b9dc3);
+}
+
+.reverse-pong-viewport {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    touch-action: pan-x pan-y;
+}
+
+.reverse-pong-scroll-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 100%;
+    min-height: 100%;
+}
+
+.reverse-pong-stage {
+    position: relative;
+    flex: none;
+    overflow: hidden;
+}
+
+.reverse-pong-stage iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: 0;
+    display: block;
+    transform-origin: top left;
+}
+
+@media (max-width: 600px), (max-height: 500px) {
+    .reverse-pong-toolbar {
+        gap: 5px;
+        padding: 5px;
+    }
+
+    .reverse-pong-toolbar button {
+        padding: 7px 8px;
+        font-size: 12px;
+    }
+
+    .reverse-pong-toolbar input {
+        width: 85px;
+    }
+}

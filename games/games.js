@@ -16,6 +16,12 @@ const games = [
         title: "Sorcery Stones",
         description: "Match stones, accumulate points, and advance through increasingly challenging levels.",
         path: "/games/sorcery-stones"
+    },
+    {
+        id:"reverse-pong",
+        title:"Reverse-Pong",
+        description:"Control the ball instead of the paddles",
+        path:"/games/reverse_pong"
     }
 ];
 
