@@ -46,5 +46,8 @@ export const repoConfig = {
     },
     "bit_puzzle":{
         category: "project"
+    },
+    "reverse_pong":{
+        category: "project"
     }
 };
