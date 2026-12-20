@@ -6,7 +6,7 @@ Loading solitaire from solitaire.apk
     Template Version : 0.9.3
     Python  : 3.12
     CDN URL : https://pygame-web.github.io/cdn/0.9.3/
-    Screen  : 1280x720
+    Screen  : 1656.25x725.625 (1656x725 framebuffer)
     Title   : solitaire
     Folder  : solitaire
     Authors : pgw
@@ -157,8 +157,8 @@ config = {
     autorun : 0,
     PYBUILD : "3.12",
     fb_ar   :  1.77,
-    fb_width : "1280",
-    fb_height : "720"
+    fb_width : "1656",
+    fb_height : "725"
 }
 
 function show_infobox() {
@@ -222,12 +222,13 @@ function show_infobox() {
         canvas.emscripten {
             border: 0px none;
             background-color: transparent;
-            width: 100%;
-            height: 100%;
+            aspect-ratio: 1656.25 / 725.625;
+            width: min(100vw, calc(100vh * 1656.25 / 725.625));
+            height: auto;
             z-index: 5;
 
             padding: 0;
-            margin: 0 auto;
+            margin: auto;
 
             position: absolute;
             top: 0;
@@ -301,14 +302,14 @@ function show_infobox() {
 
 
     <canvas class="emscripten" id="canvas"
-width="1px"
-height="1px"
+width="1656"
+height="725"
     oncontextmenu="event.preventDefault()" tabindex=1>
     </canvas>
 
     <canvas class="emscripten" id="canvas3d"
-width="1280px"
-height="720px"
+width="1656"
+height="725"
     oncontextmenu="event.preventDefault()" tabindex=1 hidden>
     </canvas>
 
