@@ -22,6 +22,12 @@ const games = [
         title:"Reverse-Pong",
         description:"Control the ball instead of the paddles",
         path:"/games/reverse_pong"
+    },
+    {
+        id:"solitaire",
+        title:"Solitaire",
+        description:"The card game Solitaire!",
+        path:"/games/solitaire"
     }
 ];
 
