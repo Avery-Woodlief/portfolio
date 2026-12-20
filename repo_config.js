@@ -49,5 +49,8 @@ export const repoConfig = {
     },
     "reverse_pong":{
         category: "project"
+    },
+    "solitaire":{
+        category:"project"
     }
 };
