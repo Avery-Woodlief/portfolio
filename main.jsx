@@ -14,6 +14,7 @@ import Sudoku from './games/sudoku/Sudoku.jsx';
 import SorceryStones from "./games/sorcery-stones/SorceryStones.jsx";
 import ReversePong from "./games/reverse_pong/ReversePong.jsx"
 import Solitaire from "./games/solitaire/Solitaire.jsx"
+import Pong from "./games/pong/Pong.jsx"
 
 function updateScale() {
     const width = window.innerWidth;
@@ -41,6 +42,7 @@ createRoot(document.getElementById("root")).render(
             <Route path="/games/sorcery-stones" element={<SorceryStones />} />
             <Route path="/games/reverse_pong" element={<ReversePong />} />
             <Route path="/games/solitaire" element={<Solitaire />} />
+            <Route path="/games/pong" element={<Pong />} />
         </Routes>
     </HashRouter>
 );

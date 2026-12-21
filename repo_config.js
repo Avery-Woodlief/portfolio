@@ -52,5 +52,8 @@ export const repoConfig = {
     },
     "solitaire":{
         category:"project"
+    },
+    "pong":{
+        category:"project"
     }
 };

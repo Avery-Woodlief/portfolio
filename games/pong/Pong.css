@@ -1,0 +1,104 @@
+.pong-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 85dvh;
+    box-sizing: border-box;
+    background: var(--background-color, #121212);
+    color: var(--primary-text, #d0d0d0);
+}
+
+.pong-container:fullscreen,
+.pong-container.fallback-fullscreen {
+    max-width: none;
+    height: 100dvh;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: #121212;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.pong-container.fallback-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+}
+
+.pong-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    gap: 8px;
+    padding: 12px;
+}
+
+.pong-controls button {
+    background: var(--card-color, #1e1e1e);
+    color: inherit;
+    border: 1px solid var(--border-color, #333);
+    border-radius: 6px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 12px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.pong-controls button:hover { background: var(--card-color-hover, #292929); }
+.pong-controls button[aria-pressed="true"] { background: #8b9dc3; color: #121212; }
+.pong-controls span { min-width: 55px; text-align: center; }
+.pong-controls input { width: 150px; max-width: 100%; accent-color: #8b9dc3; }
+
+.pong-viewport {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    width: 100%;
+    overflow: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-x pan-y;
+}
+
+.pong-scroll-area {
+    display: flex;
+    width: max-content;
+    height: max-content;
+    min-width: 100%;
+    min-height: 100%;
+}
+
+.pong-stage {
+    position: relative;
+    flex: none;
+    margin: auto;
+    overflow: hidden;
+}
+
+.pong-frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    border: none;
+    max-width: none;
+    max-height: none;
+    transform-origin: top left;
+}
+
+@media (max-width: 600px) {
+    .pong-controls { gap: 6px; padding: 6px; }
+    .pong-controls button { padding: 6px 10px; font-size: 14px; }
+    .pong-controls input { flex-basis: 80%; }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .pong-controls { padding: 4px; gap: 6px; }
+    .pong-controls button { min-height: 36px; padding: 4px 10px; }
+    .pong-controls input { flex-basis: auto; width: 100px; }
+}
